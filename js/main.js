@@ -1,5 +1,5 @@
 /* ============================================================
-   OMAR TEGANY — Goku Ultra Instinct Developer Portfolio (身勝手の極意)
+   OMAR TEGANY — Portfolio (身勝手の極意)
    GSAP / ScrollTrigger / Dual-Ring Ki Cursor / Live Code Matrix / Benchmark
    ============================================================ */
 (function () {
@@ -438,31 +438,42 @@
   /* ------------------------------------------------------------------
      8. TYPING EFFECT IN HERO
   ------------------------------------------------------------------ */
-  function initTyping() {
-    const el = $("#typed-text");
-    if (!el) return;
-    let roleIdx = 0, charIdx = 0, deleting = false;
+function initTyping() {
+  const el = document.querySelector("#typed-text");
+  if (!el) return;
+  
+  const ROLES = [
+    "Full-Stack Developer",
+    "Game Developer",
+    "Front-End Specialist",
+    "UI/UX Motion Craftsman"
+  ];
 
-    function loop() {
-      const current = ROLES[roleIdx % ROLES.length];
-      el.textContent = current.slice(0, charIdx);
+  let roleIdx = 0, charIdx = 0, deleting = false;
 
-      let speed = deleting ? 28 : 60;
+  function loop() {
+    const current = ROLES[roleIdx % ROLES.length];
+    
+    // كتابة النص
+    el.textContent = current.slice(0, charIdx);
 
-      if (!deleting && charIdx === current.length) {
-        speed = 2200;
-        deleting = true;
-      } else if (deleting && charIdx === 0) {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % ROLES.length;
-        speed = 400;
-      }
+    let speed = deleting ? 30 : 65;
 
-      charIdx += deleting ? -1 : 1;
-      setTimeout(loop, speed);
+    if (!deleting && charIdx === current.length) {
+      speed = 2000; // وقت الانتظار بعد اكتمال الكلمة
+      deleting = true;
+    } else if (deleting && charIdx === 0) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      speed = 350; // وقت الانتظار قبل بدء الكلمة الجديدة
     }
-    loop();
+
+    charIdx += deleting ? -1 : 1;
+    setTimeout(loop, speed);
   }
+  
+  loop();
+}
 
   /* ------------------------------------------------------------------
      9. SPLASH INTRO (SHOW ONCE LOGIC + AWAKENING SEQUENCE)
