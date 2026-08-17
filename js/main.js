@@ -231,9 +231,12 @@
   }
 
   /* ------------------------------------------------------------------
-     4. ULTRA-SMOOTH DUAL-RING KI CURSOR
+     4. ULTRA-SMOOTH DUAL-RING KI CURSOR (Fine Pointer only)
   ------------------------------------------------------------------ */
   function initKiCursor() {
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!hasFinePointer) return;
+
     const dot = $("#cursor-dot");
     const ring = $("#cursor-ring");
     if (!dot || !ring) return;
@@ -248,7 +251,7 @@
       mouseY = e.clientY;
       dot.style.left = `${mouseX}px`;
       dot.style.top = `${mouseY}px`;
-    });
+    }, { passive: true });
 
     function renderRing() {
       ringX += (mouseX - ringX) * 0.18;
@@ -264,13 +267,13 @@
       if (e.target.closest(hoverables)) {
         ring.classList.add("hovering");
       }
-    });
+    }, { passive: true });
 
     document.addEventListener("mouseout", (e) => {
       if (e.target.closest(hoverables)) {
         ring.classList.remove("hovering");
       }
-    });
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------
@@ -348,14 +351,14 @@
   }
 
   /* ------------------------------------------------------------------
-     6. ULTRA INSTINCT KI CANVAS (Silver & Cyan Sparks)
+     6. ULTRA INSTINCT KI CANVAS (Silver & Cyan Sparks — High FPS Engine)
   ------------------------------------------------------------------ */
   function initKiCanvas() {
     const canvas = $("#bg-canvas");
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     const isMobile = window.innerWidth < 768;
-    const COUNT = isMobile ? 40 : 85;
+    const COUNT = isMobile ? 24 : 55;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -363,10 +366,10 @@
     const particles = Array.from({ length: COUNT }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.8 + Math.random() * 2.4,
-      vx: (Math.random() - 0.5) * 0.7,
-      vy: -(0.5 + Math.random() * 1.3),
-      alpha: 0.25 + Math.random() * 0.75,
+      r: 0.8 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(0.4 + Math.random() * 1.0),
+      alpha: 0.25 + Math.random() * 0.65,
       pulseSpeed: 0.02 + Math.random() * 0.04,
       phase: Math.random() * Math.PI * 2,
       isSilver: Math.random() > 0.45,
@@ -381,16 +384,26 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
+
+    let isVisible = true;
+    document.addEventListener("visibilitychange", () => {
+      isVisible = !document.hidden;
+    });
 
     let t = 0;
     function render() {
+      if (!isVisible) {
+        requestAnimationFrame(render);
+        return;
+      }
+
       t += 1;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx + Math.sin(t * 0.02 + p.phase) * 0.35;
+        p.x += p.vx + Math.sin(t * 0.02 + p.phase) * 0.3;
         p.y += p.vy;
 
         if (p.y < -10) {
@@ -401,38 +414,46 @@
         if (p.x > width + 10) p.x = -10;
 
         const pulse = 0.4 + 0.6 * Math.sin(t * p.pulseSpeed + p.phase);
-        ctx.globalAlpha = p.alpha * pulse;
+        const a = p.alpha * pulse;
 
-        const glowColor = p.isSilver ? "rgba(255, 255, 255, 0.95)" : "rgba(0, 242, 254, 0.9)";
-        ctx.fillStyle = glowColor;
-        ctx.shadowColor = p.isSilver ? "#ffffff" : "#00f2fe";
-        ctx.shadowBlur = p.r * 8;
+        // Ultra-fast GPU-friendly rendering (without slow shadowBlur)
+        const baseColor = p.isSilver ? `255, 255, 255` : `0, 242, 254`;
 
+        // Soft outer aura
+        ctx.fillStyle = `rgba(${baseColor}, ${a * 0.35})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Core bright spark
+        ctx.fillStyle = `rgba(${baseColor}, ${a})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ctx.shadowBlur = 0;
-      ctx.globalAlpha = 1;
       requestAnimationFrame(render);
     }
     requestAnimationFrame(render);
   }
 
   /* ------------------------------------------------------------------
-     7. DYNAMIC MOUSE SPOTLIGHT ON CARDS
+     7. DYNAMIC MOUSE SPOTLIGHT ON CARDS (Optimized Single Target)
   ------------------------------------------------------------------ */
   function initSpotlight() {
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!hasFinePointer) return;
+
     document.addEventListener("mousemove", (e) => {
-      $$(".glass-card").forEach((card) => {
+      const card = e.target.closest(".glass-card");
+      if (card) {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
         card.style.setProperty("--mouse-x", `${x}px`);
         card.style.setProperty("--mouse-y", `${y}px`);
-      });
-    });
+      }
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------
@@ -607,20 +628,30 @@ function initTyping() {
   }
 
   /* ------------------------------------------------------------------
-     11. 3D CARD PARALLAX TILT
+     11. 3D CARD PARALLAX TILT (Fine Pointer only & RAF Throttled)
   ------------------------------------------------------------------ */
   function initCardTilt() {
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!hasFinePointer) return;
+
     const card = $(".profile-card");
     if (!card) return;
 
+    let ticking = false;
     card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const rotX = -(y / (rect.height / 2)) * 14;
-      const rotY = (x / (rect.width / 2)) * 14;
-      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-    });
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          const rotX = -(y / (rect.height / 2)) * 12;
+          const rotY = (x / (rect.width / 2)) * 12;
+          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
 
     card.addEventListener("mouseleave", () => {
       card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
@@ -897,7 +928,7 @@ export async function POST(req: NextRequest) {
   }
 
   /* ------------------------------------------------------------------
-     15. REAL-TIME NETWORK & PERFORMANCE BENCHMARK
+     15. REAL-TIME NETWORK & PERFORMANCE BENCHMARK (Lightweight Observer)
   ------------------------------------------------------------------ */
   function initBenchmark() {
     const pingEl = $("#metric-ping");
@@ -908,23 +939,39 @@ export async function POST(req: NextRequest) {
     const statusBadge = $("#benchmark-status");
     if (!pingEl || !runBtn) return;
 
-    // Measure live rendering FPS
+    // Measure live rendering FPS cleanly only when visible
     let lastTime = performance.now();
     let frameCount = 0;
-    let currentFps = 60;
+    let fpsAnimationId = null;
 
     function measureFPS() {
       const now = performance.now();
       frameCount++;
       if (now - lastTime >= 1000) {
-        currentFps = Math.min(60, Math.round((frameCount * 1000) / (now - lastTime)));
+        const currentFps = Math.min(60, Math.round((frameCount * 1000) / (now - lastTime)));
         if (fpsEl) fpsEl.textContent = `${currentFps} FPS`;
         frameCount = 0;
         lastTime = now;
       }
-      requestAnimationFrame(measureFPS);
+      fpsAnimationId = requestAnimationFrame(measureFPS);
     }
-    requestAnimationFrame(measureFPS);
+
+    const arenaSection = $("#interactive-arena");
+    if (arenaSection && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          if (!fpsAnimationId) measureFPS();
+        } else {
+          if (fpsAnimationId) {
+            cancelAnimationFrame(fpsAnimationId);
+            fpsAnimationId = null;
+          }
+        }
+      }, { threshold: 0.1 });
+      observer.observe(arenaSection);
+    } else {
+      measureFPS();
+    }
 
     function runTest() {
       playKiSound("reflex");
@@ -938,7 +985,6 @@ export async function POST(req: NextRequest) {
 
       const tStart = performance.now();
       
-      // Ping calculation using local latency test
       setTimeout(() => {
         const ping = Math.max(9, Math.round(performance.now() - tStart));
         const simulatedSpeed = (85 + Math.random() * 90).toFixed(0);
@@ -1093,7 +1139,7 @@ export async function POST(req: NextRequest) {
   }
 
   /* ------------------------------------------------------------------
-     18. SECRET SHRINE DASHBOARD (CTRL + S + K)
+     18. SECRET SHRINE DASHBOARD (CTRL + SHIFT + K or CTRL + K)
   ------------------------------------------------------------------ */
   function updateShrineModal() {
     const listEl = $("#shrine-list");
@@ -1180,26 +1226,22 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const pressedKeys = new Set();
     window.addEventListener("keydown", (e) => {
-      pressedKeys.add(e.key.toLowerCase());
+      // Ctrl + Shift + K or Ctrl + Alt + S or Ctrl + K for Instant Safe Trigger
+      const isCtrl = e.ctrlKey || e.metaKey;
       if (
-        (pressedKeys.has("control") || pressedKeys.has("meta")) &&
-        pressedKeys.has("s") &&
-        pressedKeys.has("k")
+        (isCtrl && e.shiftKey && e.key.toLowerCase() === "k") ||
+        (isCtrl && e.altKey && e.key.toLowerCase() === "s") ||
+        (isCtrl && e.key.toLowerCase() === "k")
       ) {
         e.preventDefault();
         openModal();
       }
     });
-
-    window.addEventListener("keyup", (e) => {
-      pressedKeys.delete(e.key.toLowerCase());
-    });
   }
 
   /* ------------------------------------------------------------------
-     19. NAVBAR & MOBILE MENU
+     19. NAVBAR & MOBILE MENU (Zero Reflow Scroll Engine)
   ------------------------------------------------------------------ */
   function initNav() {
     const nav = $("#site-nav");
@@ -1208,13 +1250,24 @@ export async function POST(req: NextRequest) {
     const mobileLinks = $$(".mobile-link");
     const navLinks = $$(".nav-link");
 
+    // Throttled navbar scrolled check via RAF (smooth 60fps)
+    let lastKnownScrollPosition = 0;
+    let ticking = false;
+
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 40) {
-        nav.classList.add("scrolled");
-      } else {
-        nav.classList.remove("scrolled");
+      lastKnownScrollPosition = window.scrollY;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (lastKnownScrollPosition > 40) {
+            nav.classList.add("scrolled");
+          } else {
+            nav.classList.remove("scrolled");
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
-    });
+    }, { passive: true });
 
     if (menuBtn && mobileMenu) {
       menuBtn.addEventListener("click", () => {
@@ -1232,21 +1285,24 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const sections = $$("section[id]");
-    window.addEventListener("scroll", () => {
-      const scrollY = window.pageYOffset;
-      sections.forEach((current) => {
-        const sectionHeight = current.offsetHeight;
-        const sectionTop = current.offsetTop - 120;
-        const sectionId = current.getAttribute("id");
-
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${sectionId}`);
+    // High performance IntersectionObserver for active link tracking (Zero DOM Reflows!)
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+              });
+            }
           });
-        }
-      });
-    });
+        },
+        { threshold: 0.25, rootMargin: "-80px 0px -35% 0px" }
+      );
+
+      $$("section[id]").forEach((sec) => observer.observe(sec));
+    }
   }
 
   /* ------------------------------------------------------------------
