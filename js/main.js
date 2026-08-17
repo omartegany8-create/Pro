@@ -73,7 +73,7 @@
       category: "game",
       img: "assets/images/icon2.jpg",
       title: "Riftbound: Ultra Odyssey",
-      tags: ["Unity", "C#", "2D Action"],
+      tags: ["Unity 3D", "C#", "Shader Graph"],
       desc: "A fast-paced 2D action platformer with fluid ki-dash mechanics, dynamic camera shake, and pixel-perfect boss encounters.",
       live: "https://github.com/omartegany8-create",
       code: "https://github.com/omartegany8-create",
@@ -83,7 +83,7 @@
       category: "web",
       img: "assets/images/icon3.png",
       title: "Celestial Nexus CMS",
-      tags: ["Next.js", "React", "Tailwind"],
+      tags: ["Next.js", "React", "Tailwind CSS"],
       desc: "A hyper-fast content management platform with real-time markdown editing, dynamic glassmorphism UI, and instantaneous sync.",
       live: "https://github.com/omartegany8-create",
       code: "https://github.com/omartegany8-create",
@@ -95,36 +95,6 @@
       title: "Shadow of Saiyan",
       tags: ["Godot", "GDScript", "Action RPG"],
       desc: "Combat-heavy roguelike featuring autonomous dodge mechanisms inspired by Autonomous Ultra Instinct mechanics.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
-    },
-    {
-      id: "aura-commerce",
-      category: "web",
-      img: "assets/images/icon3.png",
-      title: "Aura Commerce Suite",
-      tags: ["React", "Stripe API", "Node.js"],
-      desc: "Full-stack modern e-commerce storefront with 3D product previews, sleek cart transitions, and lightning-fast checkout.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
-    },
-    {
-      id: "realm-conqueror",
-      category: "game",
-      img: "assets/images/icon2.jpg",
-      title: "Realm Conqueror 3D",
-      tags: ["Unity 3D", "Blender", "C#"],
-      desc: "A procedural dungeon crawler with real-time lighting, complex particle systems, and customizable power awakenings.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
-    },
-    {
-      id: "pulse-chat",
-      category: "web",
-      img: "assets/images/icon3.png",
-      title: "Pulse Realtime Chat",
-      tags: ["WebSockets", "Firebase", "Express"],
-      desc: "Encrypted real-time messaging client with typing indicators, presence detection, and animated message reactions.",
       live: "https://github.com/omartegany8-create",
       code: "https://github.com/omartegany8-create",
     },
@@ -277,66 +247,50 @@
   }
 
   /* ------------------------------------------------------------------
-     5. AUDIO AMBIENCE ENGINE (AUTOPLAY ON LOAD & ON FIRST GESTURE)
+     5. VIDEO AUDIO AMBIENCE ENGINE (DIRECT FROM VED1.MP4 SOUNDTRACK)
   ------------------------------------------------------------------ */
-  let audioStarted = false;
-
   function initAudio() {
-    const audio = $("#bg-audio");
+    const video = $("#bg-video");
     const toggleBtn = $("#audio-toggle-btn");
     const mobileBtn = $("#mobile-audio-btn");
     const statusText = $("#audio-status-text");
-    if (!audio) return;
+    if (!video) return;
 
-    audio.volume = 0.5;
+    video.volume = 0.7;
 
-    function updateAudioUI(playing) {
+    function updateAudioUI(isPlayingSound) {
       if (toggleBtn) {
-        toggleBtn.classList.toggle("playing", playing);
-        if (statusText) statusText.textContent = playing ? "Ki Sound" : "Audio Off";
+        toggleBtn.classList.toggle("playing", isPlayingSound);
+        if (statusText) statusText.textContent = isPlayingSound ? "Ki Sound" : "Audio Off";
       }
       if (mobileBtn) {
-        mobileBtn.classList.toggle("playing", playing);
+        mobileBtn.classList.toggle("playing", isPlayingSound);
       }
     }
 
-    function startPlayback() {
-      if (audioStarted) return;
-      audio.play().then(() => {
-        audioStarted = true;
-        updateAudioUI(true);
-      }).catch(() => {
-        updateAudioUI(false);
-      });
+    function unmuteAndPlay() {
+      video.muted = false;
+      video.volume = 0.7;
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+      updateAudioUI(!video.muted && !video.paused);
     }
 
     function toggleAudio() {
       playKiSound("click");
-      if (!audio.paused) {
-        audio.pause();
-        audioStarted = false;
+      if (!video.muted && !video.paused) {
+        video.muted = true;
         updateAudioUI(false);
-        toast("Audio Ambience Paused");
+        toast("Video Audio Muted");
       } else {
-        audio.play().then(() => {
-          audioStarted = true;
-          updateAudioUI(true);
-          toast("⚡ Ultra Instinct Ki Ambience Active");
-        }).catch(() => {
-          toast("Audio playback blocked. Tap again.");
-        });
+        unmuteAndPlay();
+        toast("⚡ Ultra Instinct Video Sound Active");
       }
     }
 
-    startPlayback();
-
     function onFirstUserGesture() {
-      if (!audioStarted) {
-        audio.play().then(() => {
-          audioStarted = true;
-          updateAudioUI(true);
-        }).catch(() => {});
-      }
+      unmuteAndPlay();
       window.removeEventListener("click", onFirstUserGesture);
       window.removeEventListener("keydown", onFirstUserGesture);
       window.removeEventListener("touchstart", onFirstUserGesture);
@@ -524,9 +478,17 @@ function initTyping() {
       splash.dataset.done = "1";
       playKiSound("powerup");
 
-      const audio = $("#bg-audio");
-      if (audio && audio.paused) {
-        audio.play().catch(() => {});
+      const video = $("#bg-video");
+      if (video) {
+        video.muted = false;
+        video.volume = 0.7;
+        if (video.paused) video.play().catch(() => {});
+        const toggleBtn = $("#audio-toggle-btn");
+        const mobileBtn = $("#mobile-audio-btn");
+        const statusText = $("#audio-status-text");
+        if (toggleBtn) toggleBtn.classList.add("playing");
+        if (mobileBtn) mobileBtn.classList.add("playing");
+        if (statusText) statusText.textContent = "Ki Sound";
       }
 
       if (!hasGSAP) {
@@ -811,12 +773,83 @@ function initTyping() {
   }
 
   /* ------------------------------------------------------------------
-     14. AUTONOMOUS LIVE CODE MATRIX & STREAMING VISUALIZER
+     12.1 HOLOGRAPHIC ENERGY METRICS (RE-ANIMATES ON EVERY SCROLL VIEW)
+  ------------------------------------------------------------------ */
+  function initHolographicMetrics() {
+    const container = $("#holographic-metrics");
+    if (!container) return;
+
+    const bars = $$(".metric-bar", container);
+    const percents = $$(".metric-percent", container);
+
+    function animateMetrics() {
+      bars.forEach((bar, idx) => {
+        const target = parseInt(bar.dataset.target, 10) || 0;
+        bar.style.width = "0%";
+        setTimeout(() => {
+          bar.style.width = `${target}%`;
+        }, 80 + idx * 100);
+      });
+
+      percents.forEach((txt) => {
+        const target = parseInt(txt.dataset.target, 10) || 0;
+        let count = 0;
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function updateCount(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeProgress = 1 - (1 - progress) * (1 - progress);
+          count = Math.floor(easeProgress * target);
+          txt.textContent = `${count}%`;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            txt.textContent = `${target}%`;
+          }
+        }
+        requestAnimationFrame(updateCount);
+      });
+    }
+
+    function resetMetrics() {
+      bars.forEach((bar) => {
+        bar.style.width = "0%";
+      });
+      percents.forEach((txt) => {
+        txt.textContent = "0%";
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateMetrics();
+            } else {
+              resetMetrics();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(container);
+    } else {
+      animateMetrics();
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     14. AUTONOMOUS LIVE CODE MATRIX & STREAMING VISUALIZER (CYBER IDE)
   ------------------------------------------------------------------ */
   const CODE_SNIPPETS = [
     {
       file: "UltraInstinctEngine.ts",
-      code: `// 身勝手の極意 — Autonomous Ki Calculation
+      lang: "TypeScript",
+      code: `// 身勝手の極意 — Autonomous Ki Reflex Calculation
 import { gsap } from "gsap";
 import { KiParticleField, Vector3D } from "@ultra/physics";
 
@@ -828,7 +861,7 @@ export class AutonomousDodgeSystem {
     const latency = performance.now() - incomingKi.timestamp;
     const dodgeAngle = Math.atan2(incomingKi.y, incomingKi.x) + Math.PI / 2;
     
-    // Zero-lag divine dodge executed before consciousness
+    // Zero-lag divine dodge executed before conscious thought
     return new Vector3D(
       Math.cos(dodgeAngle) * this.auraEnergy,
       Math.sin(dodgeAngle) * this.auraEnergy,
@@ -844,7 +877,8 @@ export class AutonomousDodgeSystem {
     },
     {
       file: "QuantumKiPhysics.cs",
-      code: `// Unity 3D Compute Shader Burst
+      lang: "C# / Unity",
+      code: `// Unity 3D Compute Shader Burst Pipeline
 using UnityEngine;
 using Unity.Mathematics;
 
@@ -867,7 +901,8 @@ public class UltraKiRenderer : MonoBehaviour {
     },
     {
       file: "CelestialNexusAPI.ts",
-      code: `// Hyper-Performance API Endpoint
+      lang: "Next.js Edge API",
+      code: `// Hyper-Performance Next.js Serverless Route
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/firebase-ultra";
 
@@ -889,38 +924,47 @@ export async function POST(req: NextRequest) {
   function initCodeMatrix() {
     const body = $("#matrix-code-body");
     const fileLabel = $("#matrix-file-name");
+    const langLabel = $("#matrix-lang-tag");
     if (!body || !fileLabel) return;
 
     let snippetIdx = 0;
     let charIdx = 0;
 
     function formatCode(raw) {
-      return raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\b(import|export|class|public|private|const|let|var|return|function|void|using|struct|async|await)\b/g, '<span class="code-keyword">$1</span>')
-        .replace(/\b(computeReflexVector|awakenMasteredUI|FixedUpdate|Dispatch|POST|json)\b/g, '<span class="code-fn">$1</span>')
-        .replace(/(".*?"|'.*?'|`.*?`)/g, '<span class="code-str">$1</span>')
-        .replace(/\b(\d+)\b/g, '<span class="code-num">$1</span>')
-        .replace(/(\/\/.*)/g, '<span class="code-comment">$1</span>');
+      const lines = raw.split("\n");
+      return lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const formattedLine = line
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\b(import|export|class|public|private|readonly|const|let|var|return|function|void|using|struct|async|await|new|from)\b/g, '<span class="code-keyword">$1</span>')
+          .replace(/\b(Vector3D|KiParticleField|AutonomousDodgeSystem|UltraKiRenderer|ComputeBuffer|MonoBehaviour|NextRequest|NextResponse|KiParticle|float3|float4|string|number|boolean)\b/g, '<span class="code-type">$1</span>')
+          .replace(/\b(computeReflexVector|awakenMasteredUI|FixedUpdate|Dispatch|POST|json|SetBuffer|create|toISOString|log|atan2|cos|sin|now)\b/g, '<span class="code-fn">$1</span>')
+          .replace(/(".*?"|'.*?'|`.*?`)/g, '<span class="code-str">$1</span>')
+          .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="code-num">$1</span>')
+          .replace(/(\/\/.*)/g, '<span class="code-comment">$1</span>');
+
+        return `<div class="code-line"><span class="code-line-num">${lineNum}</span><span class="code-line-content">${formattedLine}</span></div>`;
+      }).join("");
     }
 
     function typeCode() {
       const current = CODE_SNIPPETS[snippetIdx % CODE_SNIPPETS.length];
       fileLabel.textContent = current.file;
+      if (langLabel) langLabel.textContent = current.lang;
 
       if (charIdx < current.code.length) {
-        charIdx += 3;
-        body.innerHTML = formatCode(current.code.slice(0, charIdx));
+        charIdx += 4;
+        body.innerHTML = formatCode(current.code.slice(0, charIdx)) + `<span class="code-cursor"></span>`;
         body.scrollTop = body.scrollHeight;
-        setTimeout(typeCode, 20);
+        setTimeout(typeCode, 22);
       } else {
         setTimeout(() => {
           charIdx = 0;
           snippetIdx++;
           typeCode();
-        }, 3200);
+        }, 3600);
       }
     }
 
@@ -1320,6 +1364,7 @@ export async function POST(req: NextRequest) {
     initTyping();
     initCardTilt();
     renderSkills();
+    initHolographicMetrics();
     renderProjects("all");
     initFilters();
     initProjectModal();

@@ -66,9 +66,9 @@
   <div id="cursor-dot"></div>
   <div id="cursor-ring"></div>
 
-  <!-- ============ BACKGROUND VIDEO (ved1.mp4) ============ -->
+  <!-- ============ BACKGROUND VIDEO (ved1.mp4 WITH SOUND) ============ -->
   <div id="bg-video-container" class="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
-    <video id="bg-video" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover">
+    <video id="bg-video" autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover">
       <source src="assets/video/ved1.mp4" type="video/mp4" />
     </video>
     <div class="video-overlay absolute inset-0"></div>
@@ -76,11 +76,6 @@
 
   <!-- ============ AMBIENT CANVAS (floating divine ki sparks) ============ -->
   <canvas id="bg-canvas" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
-
-  <!-- ============ AUDIO BACKGROUND ELEMENT ============ -->
-  <audio id="bg-audio" loop preload="auto">
-    <source src="assets/audio/back.mp3" type="audio/mp3" />
-  </audio>
 
   <!-- ============ ULTRA INSTINCT AWAKENING — SPLASH INTRO ============ -->
   <div id="splash" class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-500">
@@ -351,7 +346,7 @@
     </section>
 
     <!-- ================= ABOUT ================= -->
-    <section id="about" class="relative py-28">
+    <section id="about" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">01 // ULTRA AWARENESS</p>
@@ -361,37 +356,42 @@
           <div class="section-line"></div>
         </div>
 
-        <div class="mt-14 grid lg:grid-cols-5 gap-10">
+        <div class="mt-12 grid lg:grid-cols-5 gap-8 lg:gap-10">
           <div class="lg:col-span-3 reveal-up">
-            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/20">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/20 h-full flex flex-col justify-center">
               <p class="text-slate-200 leading-relaxed text-lg font-medium">
                 I'm <span class="text-cyan-400 font-bold">&lt;/ Omar Tegany &gt;</span>, a Full-Stack Engineer and Game Developer driven by perfection. I turn complex ideas into seamless, hyper-responsive digital experiences that react before the user even blinks.
               </p>
               <p class="text-slate-400 leading-relaxed mt-5">
                 Over the years, I've mastered modern web technologies, scalable backend architectures, and high-performance game engines like Unity and Godot. Every curve, particle, and line of code is optimized for maximum impact and 60fps fluidity.
               </p>
-            
             </div>
           </div>
 
           <!-- Stats Counters -->
           <div class="lg:col-span-2 grid grid-cols-2 gap-5 reveal-up">
-            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center">
-              <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="3">0</span>
-              <span class="text-cyan-300 text-xl font-bold">+</span>
+            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center flex flex-col items-center justify-center">
+              <div>
+                <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="3">0</span>
+                <span class="text-cyan-300 text-xl font-bold">+</span>
+              </div>
               <span class="mt-2 block text-xs tracking-wider uppercase text-slate-300 font-semibold">Years Coding</span>
             </div>
-            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center">
-              <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="30">0</span>
-              <span class="text-cyan-300 text-xl font-bold">+</span>
+            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center flex flex-col items-center justify-center">
+              <div>
+                <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="30">0</span>
+                <span class="text-cyan-300 text-xl font-bold">+</span>
+              </div>
               <span class="mt-2 block text-xs tracking-wider uppercase text-slate-300 font-semibold">Web Projects</span>
             </div>
-            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center">
-              <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="45">0</span>
-              <span class="text-cyan-300 text-xl font-bold">++</span>
+            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center flex flex-col items-center justify-center">
+              <div>
+                <span class="stat-number font-display font-black text-4xl sm:text-5xl text-cyan-400" data-count="45">0</span>
+                <span class="text-cyan-300 text-xl font-bold">++</span>
+              </div>
               <span class="mt-2 block text-xs tracking-wider uppercase text-slate-300 font-semibold">Games & Systems</span>
             </div>
-            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center">
+            <div class="stat-card glass-card rounded-3xl p-6 border border-cyan-500/20 text-center flex flex-col items-center justify-center">
               <span class="font-display font-black text-4xl sm:text-5xl text-cyan-400">∞</span>
               <span class="mt-2 block text-xs tracking-wider uppercase text-slate-300 font-semibold">Ultra Instinct Ki</span>
             </div>
@@ -401,7 +401,7 @@
     </section>
 
     <!-- ================= SKILLS & RADAR ENERGY ================= -->
-    <section id="skills" class="relative py-28">
+    <section id="skills" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">02 // DIVINE ARSENAL</p>
@@ -411,27 +411,48 @@
           <div class="section-line"></div>
         </div>
 
-        <div id="skills-grid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="skills-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Skill cards injected dynamically by JS -->
         </div>
 
-        <!-- Holographic Power Gauge Bars -->
-        <div class="mt-12 glass-card rounded-3xl p-8 border border-cyan-500/20 reveal-up">
-          <h3 class="font-display font-bold text-xl text-white mb-6 flex items-center gap-2.5">
-            <i class="fa-solid fa-chart-line text-cyan-400"></i> Holographic Energy Metrics
-          </h3>
+        <!-- Holographic Power Gauge Bars (Dynamic Re-triggering) -->
+        <div id="holographic-metrics" class="mt-10 glass-card rounded-3xl p-7 sm:p-9 border border-cyan-500/20 reveal-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-chart-line text-cyan-400"></i> Holographic Energy Metrics
+            </h3>
+            <span class="text-xs font-mono uppercase tracking-widest text-cyan-300 py-1 px-3 rounded-full bg-cyan-950/60 border border-cyan-500/30 flex items-center gap-1.5 self-start sm:self-auto">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> Live Ki Calibration
+            </span>
+          </div>
+
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
-            <div>
-              <div class="flex justify-between font-bold mb-2"><span>Front-End & UI Animation</span><span class="text-cyan-400">98%</span></div>
-              <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden"><div class="bg-gradient-to-r from-cyan-400 to-indigo-400 h-2.5 rounded-full" style="width: 98%;"></div></div>
+            <div class="metric-item">
+              <div class="flex justify-between font-bold mb-2">
+                <span class="text-slate-200">Front-End & UI Animation</span>
+                <span class="text-cyan-400 font-mono font-bold metric-percent" data-target="98">0%</span>
+              </div>
+              <div class="w-full bg-slate-950/80 rounded-full h-3 p-0.5 border border-cyan-500/20 overflow-hidden">
+                <div class="metric-bar bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_12px_rgba(0,242,254,0.6)]" style="width: 0%;" data-target="98"></div>
+              </div>
             </div>
-            <div>
-              <div class="flex justify-between font-bold mb-2"><span>Game Dev & Physics Engines</span><span class="text-cyan-400">95%</span></div>
-              <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden"><div class="bg-gradient-to-r from-cyan-400 to-indigo-400 h-2.5 rounded-full" style="width: 95%;"></div></div>
+            <div class="metric-item">
+              <div class="flex justify-between font-bold mb-2">
+                <span class="text-slate-200">Game Dev & Physics Engines</span>
+                <span class="text-cyan-400 font-mono font-bold metric-percent" data-target="95">0%</span>
+              </div>
+              <div class="w-full bg-slate-950/80 rounded-full h-3 p-0.5 border border-cyan-500/20 overflow-hidden">
+                <div class="metric-bar bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_12px_rgba(0,242,254,0.6)]" style="width: 0%;" data-target="95"></div>
+              </div>
             </div>
-            <div>
-              <div class="flex justify-between font-bold mb-2"><span>Full-Stack & Cloud Architecture</span><span class="text-cyan-400">93%</span></div>
-              <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden"><div class="bg-gradient-to-r from-cyan-400 to-indigo-400 h-2.5 rounded-full" style="width: 93%;"></div></div>
+            <div class="metric-item">
+              <div class="flex justify-between font-bold mb-2">
+                <span class="text-slate-200">Full-Stack & Cloud Architecture</span>
+                <span class="text-cyan-400 font-mono font-bold metric-percent" data-target="93">0%</span>
+              </div>
+              <div class="w-full bg-slate-950/80 rounded-full h-3 p-0.5 border border-cyan-500/20 overflow-hidden">
+                <div class="metric-bar bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_12px_rgba(0,242,254,0.6)]" style="width: 0%;" data-target="93"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -439,7 +460,7 @@
     </section>
 
     <!-- ================= PROJECTS ================= -->
-    <section id="projects" class="relative py-28">
+    <section id="projects" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">03 // BATTLE ARCHIVES</p>
@@ -450,21 +471,21 @@
         </div>
 
         <!-- Filters -->
-        <div id="project-filters" class="mt-12 flex flex-wrap gap-3 reveal-up">
+        <div id="project-filters" class="mt-10 flex flex-wrap gap-3 reveal-up">
           <button class="filter-btn active" data-filter="all">All Realms</button>
           <button class="filter-btn" data-filter="game">Games & Game Dev</button>
           <button class="filter-btn" data-filter="web">Web Apps & Front-End</button>
         </div>
 
-        <!-- Grid -->
-        <div id="projects-grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Grid (3 Projects) -->
+        <div id="projects-grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
           <!-- Project cards injected dynamically by JS -->
         </div>
       </div>
     </section>
 
     <!-- ================= INTERACTIVE ARENA: LIVE CODE SCREEN & BENCHMARK ================= -->
-    <section id="interactive-arena" class="relative py-28 bg-obsidian2/50">
+    <section id="interactive-arena" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">04 // AUTONOMOUS MATRIX</p>
@@ -474,70 +495,75 @@
           <div class="section-line"></div>
         </div>
 
-        <div class="mt-14 grid lg:grid-cols-2 gap-10">
+        <div class="mt-12 grid lg:grid-cols-2 gap-8 lg:gap-10">
           
-          <!-- 1. Autonomous Live Code Matrix Screen -->
-          <div class="matrix-code-window flex flex-col justify-between reveal-up">
-            <div class="matrix-code-header flex items-center justify-between">
+          <!-- 1. Autonomous Live Code Matrix Screen (Cyber IDE) -->
+          <div class="matrix-code-window glass-card rounded-3xl border border-cyan-500/30 flex flex-col justify-between reveal-up overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.8)]">
+            <div class="matrix-code-header flex items-center justify-between px-5 py-3.5 bg-slate-950/80 border-b border-cyan-500/20">
               <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="w-3 h-3 rounded-full bg-rose-500/90 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/90 shadow-[0_0_8px_rgba(245,158,11,0.6)]"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/90 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
               </div>
-              <div class="flex items-center gap-2 text-xs text-slate-300 font-mono">
+              <div class="flex items-center gap-2 text-xs text-slate-200 font-mono">
                 <i class="fa-solid fa-code text-cyan-400"></i>
-                <span id="matrix-file-name" class="font-bold">UltraInstinctEngine.ts</span>
+                <span id="matrix-file-name" class="font-bold tracking-wide text-white">UltraInstinctEngine.ts</span>
+                <span id="matrix-lang-tag" class="hidden sm:inline text-[10px] px-2 py-0.5 rounded bg-cyan-950/70 text-cyan-300 border border-cyan-500/30">TypeScript</span>
               </div>
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-cyan-300 font-mono animate-pulse">● LIVE COMPILING</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 font-mono animate-pulse flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,242,254,0.25)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> LIVE STREAM
+              </span>
             </div>
 
             <!-- Streaming Code Screen Container -->
-            <pre id="matrix-code-body" class="matrix-code-body font-mono text-xs overflow-y-auto"></pre>
+            <div id="matrix-code-body" class="matrix-code-body font-mono text-xs overflow-y-auto p-4 sm:p-5 min-h-[290px] max-h-[360px] bg-slate-950/50"></div>
 
-            <div class="p-3 bg-slate-950/70 border-t border-cyan-500/20 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <div class="px-5 py-3 bg-slate-950/90 border-t border-cyan-500/20 flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span class="flex items-center gap-1.5"><i class="fa-solid fa-microchip text-cyan-400"></i> GSAP 60FPS Ki Physics</span>
-              <span class="text-cyan-300 font-bold">Status: Autonomous Flow</span>
+              <span class="text-cyan-300 font-bold flex items-center gap-1.5"><i class="fa-solid fa-bolt text-xs"></i> 0.0ms Lag Reflex</span>
             </div>
           </div>
 
           <!-- 2. Real-Time Network & Response Benchmark Widget -->
-          <div class="benchmark-box glass-card rounded-3xl p-7 sm:p-9 border border-cyan-500/20 flex flex-col justify-between reveal-up">
+          <div class="benchmark-box glass-card rounded-3xl p-7 sm:p-9 border border-cyan-500/20 flex flex-col justify-between reveal-up shadow-[0_15px_50px_rgba(0,0,0,0.8)]">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-display font-bold text-xl text-white flex items-center gap-2">
                   <i class="fa-solid fa-wifi text-cyan-400"></i> Network & Site Speed Matrix
                 </h3>
-                <span id="benchmark-status" class="px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-xs font-bold text-cyan-300">Optimal (60FPS)</span>
+                <span id="benchmark-status" class="px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> Optimal (60FPS)
+                </span>
               </div>
-              <p class="text-sm text-slate-400">
-                Live performance monitor measuring your network latency, site response time, and 60FPS fluid rendering pipeline.
+              <p class="text-sm text-slate-300/90 leading-relaxed">
+                Real-time engine diagnostics measuring client reflex latency, ki bandwidth streaming, and fluid 60FPS rendering pipeline.
               </p>
             </div>
 
             <!-- Gauge metrics display -->
-            <div class="grid grid-cols-3 gap-4 my-6 text-center">
-              <div class="p-4 rounded-2xl bg-slate-950/50 border border-cyan-500/20">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 my-6 text-center">
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-cyan-500/20 hover:border-cyan-400/50 transition-colors">
                 <span class="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Ping Latency</span>
                 <span id="metric-ping" class="font-display font-black text-2xl text-cyan-400">12 ms</span>
-                <span class="text-[10px] text-emerald-400 block mt-1">Instant Reflex</span>
+                <span class="text-[10px] text-emerald-400 block mt-1 font-semibold">Instant Reflex</span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-950/50 border border-cyan-500/20">
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-cyan-500/20 hover:border-cyan-400/50 transition-colors">
                 <span class="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Ki Bandwidth</span>
                 <span id="metric-speed" class="font-display font-black text-2xl text-cyan-400">120 Mbps</span>
-                <span class="text-[10px] text-cyan-300 block mt-1">Ultra Fast</span>
+                <span class="text-[10px] text-cyan-300 block mt-1 font-semibold">Ultra Fast</span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-950/50 border border-cyan-500/20">
+              <div class="p-4 rounded-2xl bg-slate-950/60 border border-cyan-500/20 hover:border-cyan-400/50 transition-colors">
                 <span class="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Frame Flow</span>
                 <span id="metric-fps" class="font-display font-black text-2xl text-cyan-400">60 FPS</span>
-                <span class="text-[10px] text-indigo-300 block mt-1">Zero Jitter</span>
+                <span class="text-[10px] text-indigo-300 block mt-1 font-semibold">Zero Jitter</span>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-cyan-500/15 flex items-center justify-between">
-              <span class="text-xs text-slate-400">Connection Quality: <strong id="conn-grade" class="text-cyan-300">God Speed ⚡</strong></span>
-              <button id="run-benchmark-btn" class="btn-primary py-2 px-4 text-xs font-bold">
+            <div class="pt-4 border-t border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span class="text-xs text-slate-300">Connection Quality: <strong id="conn-grade" class="text-cyan-300 font-bold">God Speed ⚡</strong></span>
+              <button id="run-benchmark-btn" class="btn-primary py-2 px-5 text-xs font-bold w-full sm:w-auto">
                 <i class="fa-solid fa-play"></i> Re-test Connection
               </button>
             </div>
@@ -548,7 +574,7 @@
     </section>
 
     <!-- ================= FEEDBACK / RESONANCE ================= -->
-    <section id="feedback" class="relative py-28">
+    <section id="feedback" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">05 // RESONANCE CHAMBER</p>
@@ -558,7 +584,7 @@
           <div class="section-line"></div>
         </div>
 
-        <div class="mt-14 grid lg:grid-cols-5 gap-10">
+        <div class="mt-12 grid lg:grid-cols-5 gap-8 lg:gap-10">
           <!-- Form -->
           <div class="lg:col-span-3 reveal-up">
             <div class="glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden border border-cyan-500/20">
@@ -623,7 +649,7 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" class="relative py-28">
+    <section id="contact" class="relative py-20 sm:py-24">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="section-head reveal-up">
           <p class="section-eyebrow">06 // INSTANT TRANSMISSION</p>
@@ -633,7 +659,7 @@
           <div class="section-line"></div>
         </div>
 
-        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <a href="https://wa.me/201158601817" target="_blank" rel="noopener" class="contact-card glass-card rounded-3xl p-7 reveal-up border border-cyan-500/20">
             <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
             <h4 class="font-display font-bold text-lg mt-4 text-white">WhatsApp</h4>
@@ -659,43 +685,70 @@
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="relative z-10 border-t border-cyan-500/20 mt-12 bg-obsidian2/80">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+  <!-- ============ FOOTER (LUXURY REDESIGN) ============ -->
+  <footer class="relative z-10 mt-12 overflow-hidden">
+    <!-- Top Glowing Energy Beam -->
+    <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400 via-indigo-500 to-transparent shadow-[0_0_20px_rgba(0,242,254,0.8)]"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center justify-between">
         
-        <!-- Brand -->
-        <div class="flex items-center gap-3">
-          <div class="logo-avatar-wrap">
-            <img src="assets/images/icon.png" alt="Omar Tegany" class="w-9 h-9 rounded-full" onerror="this.src='assets/images/icon1.png'" />
-          </div>
-          <div>
-            <p class="font-display font-extrabold text-lg tracking-wider">
-              <span class="text-cyan-400">&lt;/</span> OMAR <span class="text-cyan-400">&gt;</span>
-            </p>
-            <p class="text-[11px] text-slate-400 tracking-widest uppercase mt-0.5">Autonomous Ultra Instinct Dev</p>
+        <!-- Left Brand & Status (5 cols) -->
+        <div class="md:col-span-5 flex flex-col gap-3 text-center md:text-left items-center md:items-start">
+          <a href="#home" class="flex items-center gap-3 group">
+            <div class="logo-avatar-wrap">
+              <img src="assets/images/pro.jpg" alt="Omar Tegany" class="w-10 h-10 rounded-full object-cover border border-cyan-400/40" onerror="this.src='assets/images/icon1.png'" />
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl tracking-wider">
+                <span class="text-cyan-400">&lt;/</span> OMAR TEGANY <span class="text-cyan-400">&gt;</span>
+              </p>
+              <p class="text-xs text-cyan-300/80 tracking-widest uppercase mt-0.5 font-medium">Creative Software Engineer & Game Dev</p>
+            </div>
+          </a>
+          <div class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-cyan-950/40 border border-cyan-500/25 text-[11px] text-slate-300 mt-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Available for World-Class Projects</span>
           </div>
         </div>
 
-        <!-- Center Controls: Replay Intro Button -->
-        <div class="flex items-center gap-4">
-          <button id="replay-intro-btn" class="text-xs text-slate-400 hover:text-cyan-300 transition-colors flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-cyan-950/40 border border-cyan-500/30">
-            <i class="fa-solid fa-rotate-right text-cyan-400"></i> Replay Ultra Instinct Intro
-          </button>
+        <!-- Middle Navigation Links (4 cols) -->
+        <div class="md:col-span-4 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-xs font-medium text-slate-300">
+          <a href="#home" class="hover:text-cyan-300 transition-colors">Home</a>
+          <a href="#about" class="hover:text-cyan-300 transition-colors">About</a>
+          <a href="#skills" class="hover:text-cyan-300 transition-colors">Arsenal</a>
+          <a href="#projects" class="hover:text-cyan-300 transition-colors">Creations</a>
+          <a href="#interactive-arena" class="hover:text-cyan-300 transition-colors">Matrix & Benchmark</a>
+          <a href="#feedback" class="hover:text-cyan-300 transition-colors">Feedback</a>
+          <a href="#contact" class="hover:text-cyan-300 transition-colors">Contact</a>
         </div>
 
-        <!-- Socials -->
-        <div class="flex flex-wrap justify-center gap-3">
-          <a href="https://www.tiktok.com/@omar_tegany?_r=1&_t=ZS-98hCPTJi0Ir" target="_blank" rel="noopener" class="social-chip" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://youtube.com/@omar_tegany?si=bWRGddJtk2sVN4RP" target="_blank" rel="noopener" class="social-chip" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://github.com/omartegany8-create" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="mailto:omartegany8@gmail.com" class="social-chip" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <!-- Right Socials & Controls (3 cols) -->
+        <div class="md:col-span-3 flex flex-col items-center md:items-end gap-4">
+          <div class="flex items-center gap-2.5">
+            <a href="https://github.com/omartegany8-create" target="_blank" rel="noopener" class="social-chip" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.tiktok.com/@omar_tegany?_r=1&_t=ZS-98hCPTJi0Ir" target="_blank" rel="noopener" class="social-chip" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com/@omar_tegany?si=bWRGddJtk2sVN4RP" target="_blank" rel="noopener" class="social-chip" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="mailto:omartegany8@gmail.com" class="social-chip" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://wa.me/201158601817" target="_blank" rel="noopener" class="social-chip" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="replay-intro-btn" class="text-xs text-slate-300 hover:text-cyan-300 transition-colors flex items-center gap-2 py-1.5 px-3 rounded-full bg-cyan-950/40 border border-cyan-500/30 hover:border-cyan-400">
+              <i class="fa-solid fa-rotate-right text-cyan-400"></i> Replay Intro
+            </button>
+            <a href="#home" class="text-xs text-slate-300 hover:text-cyan-300 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-cyan-950/40 border border-cyan-500/30 hover:border-cyan-400" aria-label="Back to top">
+              <i class="fa-solid fa-arrow-up text-cyan-400"></i> Top
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <p>&lt; © <span id="year"></span> { Omar Tegany }. All rights reserved /&gt;</p>
-        <p class="text-center">Forged with <span class="text-cyan-400 font-bold">Ultra Instinct Ki</span> and pure devotion.</p>
+        <p class="text-center flex items-center gap-1.5">
+          Forged with <span class="text-cyan-400 font-bold">Ultra Instinct Ki</span> & Supreme Code
+        </p>
       </div>
     </div>
   </footer>
