@@ -1350,12 +1350,96 @@ export async function POST(req: NextRequest) {
   }
 
   /* ------------------------------------------------------------------
+     21. MULTI-LAYER SECURITY ARMOR (ANTI-INSPECT, ANTI-COPY, ANTI-DRAG)
+  ------------------------------------------------------------------ */
+  function initSecurityArmor() {
+    // 1. Disable Right Click (Context Menu)
+    document.addEventListener("contextmenu", (e) => {
+      const tag = e.target.tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
+      e.preventDefault();
+      toast("Ki Shield: This command cannot be used !");
+      playKiSound("reflex");
+    });
+
+    // 2. Disable DevTools & View Source Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
+      const ctrlOrCmd = isMac ? e.metaKey : e.ctrlKey;
+
+      // F12 key
+      if (e.key === "F12" || e.keyCode === 123) {
+        e.preventDefault();
+        e.stopPropagation();
+        toast("Access Denied: DevTools is Protected !");
+        return false;
+      }
+
+      // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+      if (ctrlOrCmd && e.shiftKey && (e.key === "I" || e.key === "i" || e.key === "J" || e.key === "j" || e.key === "C" || e.key === "c")) {
+        e.preventDefault();
+        e.stopPropagation();
+        toast("Access Denied: Inspect Element is Locked !");
+        return false;
+      }
+
+      // Ctrl+U (View Page Source)
+      if (ctrlOrCmd && (e.key === "U" || e.key === "u")) {
+        e.preventDefault();
+        e.stopPropagation();
+        toast("Access Denied: View Source Protected !");
+        return false;
+      }
+
+      // Ctrl+S (Save Page)
+      if (ctrlOrCmd && (e.key === "S" || e.key === "s")) {
+        const tag = e.target.tagName.toLowerCase();
+        if (tag !== "input" && tag !== "textarea") {
+          e.preventDefault();
+          e.stopPropagation();
+          toast("Ki Shield: This command cannot be used !");
+          return false;
+        }
+      }
+    });
+
+    // 3. Disable Dragging of images, links, and media
+    document.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+      return false;
+    });
+
+    // 4. Disable Copy & Cut on protected content (allow inside forms)
+    document.addEventListener("copy", (e) => {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag !== "input" && tag !== "textarea") {
+        e.preventDefault();
+        toast("Ki Shield: This command cannot be used !");
+      }
+    });
+
+    document.addEventListener("cut", (e) => {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag !== "input" && tag !== "textarea") {
+        e.preventDefault();
+      }
+    });
+
+    // 5. Console Protection Banner
+    const bannerStyle = "color: #00f2fe; font-size: 18px; font-weight: 800; text-shadow: 0 0 12px rgba(0,242,254,0.8);";
+    const subStyle = "color: #94a3b8; font-size: 12px; font-weight: 600;";
+    console.log("%c⚡ [ULTRA INSTINCT SECURITY] — CODE ENCRYPTION ACTIVE", bannerStyle);
+    console.log("%cAll source code, styles, and media assets are property of Omar Tegany. Unauthorized reproduction is strictly restricted.", subStyle);
+  }
+
+  /* ------------------------------------------------------------------
      20. INITIALIZE ALL ENGINES
   ------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     const yearEl = $("#year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+    initSecurityArmor();
     initSplash();
     initKiCursor();
     initKiCanvas();
