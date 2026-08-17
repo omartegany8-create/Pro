@@ -131,11 +131,13 @@
   ];
 
   const ROLES = [
-    "Full-Stack Web Architect",
-    "Unity & Game Developer",
-    "Ultra Instinct UI/UX Craftsman",
-    "GSAP 60FPS Motion Wizard",
-    "Creative Problem Solver",
+    "Omar Tegany",
+    "Full-Stack Engineering",
+    "Game Developer",
+    "UI/UX Craftsman",
+    "Hard Skills",
+    "Problem Solver",
+    "Web & Android Developer",
   ];
 
   /* ------------------------------------------------------------------
