@@ -215,19 +215,24 @@
     let mouseY = window.innerHeight / 2;
     let ringX = mouseX;
     let ringY = mouseY;
+    let isCursorActive = true;
 
     window.addEventListener("mousemove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
     }, { passive: true });
 
+    document.addEventListener("visibilitychange", () => {
+      isCursorActive = !document.hidden;
+    });
+
     function renderRing() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
+      if (isCursorActive) {
+        ringX += (mouseX - ringX) * 0.2;
+        ringY += (mouseY - ringY) * 0.2;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      }
       requestAnimationFrame(renderRing);
     }
     renderRing();
@@ -257,6 +262,32 @@
     if (!video) return;
 
     video.volume = 0.7;
+
+    // Smart Video Power Saver: Pause GPU decoding when out of view or tab hidden
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (video && !video.paused) video.pause();
+      } else {
+        if (video && video.paused && (!video.muted || window.scrollY < 1200)) {
+          video.play().catch(() => {});
+        }
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const heroSec = $("#home");
+      if (heroSec) {
+        const vidObs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            if (video.paused) video.play().catch(() => {});
+          } else {
+            // When scrolled away past hero and video is muted, pause video decoding to save 100% GPU
+            if (video.muted && !video.paused) video.pause();
+          }
+        }, { threshold: 0.05 });
+        vidObs.observe(heroSec);
+      }
+    }
 
     function updateAudioUI(isPlayingSound) {
       if (toggleBtn) {
@@ -312,7 +343,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     const isMobile = window.innerWidth < 768;
-    const COUNT = isMobile ? 24 : 55;
+    const COUNT = isMobile ? 18 : 36;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -320,9 +351,9 @@
     const particles = Array.from({ length: COUNT }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.8 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: -(0.4 + Math.random() * 1.0),
+      r: 0.8 + Math.random() * 2.0,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: -(0.3 + Math.random() * 0.8),
       alpha: 0.25 + Math.random() * 0.65,
       pulseSpeed: 0.02 + Math.random() * 0.04,
       phase: Math.random() * Math.PI * 2,
@@ -330,7 +361,7 @@
     }));
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
@@ -357,7 +388,7 @@
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx + Math.sin(t * 0.02 + p.phase) * 0.3;
+        p.x += p.vx + Math.sin(t * 0.02 + p.phase) * 0.25;
         p.y += p.vy;
 
         if (p.y < -10) {
@@ -374,9 +405,9 @@
         const baseColor = p.isSilver ? `255, 255, 255` : `0, 242, 254`;
 
         // Soft outer aura
-        ctx.fillStyle = `rgba(${baseColor}, ${a * 0.35})`;
+        ctx.fillStyle = `rgba(${baseColor}, ${a * 0.3})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
         ctx.fill();
 
         // Core bright spark
@@ -392,20 +423,32 @@
   }
 
   /* ------------------------------------------------------------------
-     7. DYNAMIC MOUSE SPOTLIGHT ON CARDS (Optimized Single Target)
+     7. DYNAMIC MOUSE SPOTLIGHT ON CARDS (RAF Throttled)
   ------------------------------------------------------------------ */
   function initSpotlight() {
     const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!hasFinePointer) return;
 
+    let ticking = false;
+    let lastEvent = null;
+
     document.addEventListener("mousemove", (e) => {
-      const card = e.target.closest(".glass-card");
-      if (card) {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mouse-x", `${x}px`);
-        card.style.setProperty("--mouse-y", `${y}px`);
+      lastEvent = e;
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (lastEvent) {
+            const card = lastEvent.target.closest(".glass-card");
+            if (card) {
+              const rect = card.getBoundingClientRect();
+              const x = lastEvent.clientX - rect.left;
+              const y = lastEvent.clientY - rect.top;
+              card.style.setProperty("--mouse-x", `${x}px`);
+              card.style.setProperty("--mouse-y", `${y}px`);
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     }, { passive: true });
   }

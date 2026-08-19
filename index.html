@@ -7,8 +7,8 @@
   <meta name="description" content="Omar Tegany — Autonomous Ultra Instinct Full-Stack & Game Developer. Ultra-smooth GSAP animations, dynamic ki auras, and modern web applications." />
   <meta name="theme-color" content="#03050a" />
 
-  <!-- Favicon (using icon.png) -->
-  <link rel="icon" type="image/png" href="assets/images/pro.jpg" />
+  <!-- Favicon (using pro.png) -->
+  <link rel="icon" type="image/png" href="assets/images/pro.png" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,7 +68,7 @@
 
   <!-- ============ BACKGROUND VIDEO (ved1.mp4 WITH SOUND) ============ -->
   <div id="bg-video-container" class="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
-    <video id="bg-video" autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover">
+    <video id="bg-video" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover">
       <source src="assets/video/ved1.mp4" type="video/mp4" />
     </video>
     <div class="video-overlay absolute inset-0"></div>
@@ -141,11 +141,12 @@
       <a href="#home" class="nav-logo-container group flex items-center gap-3" aria-label="Omar Tegany Home">
         <div class="logo-avatar-wrap">
           <img 
-            src="assets/images/pro.jpg" 
+            src="assets/images/pro.png" 
             alt="Omar Logo" 
             width="44" 
             height="44" 
             loading="lazy"
+            decoding="async"
             class="rounded-full object-cover"
             onerror="this.onerror=null; this.src='assets/images/icon1.png';" 
           />
@@ -696,7 +697,7 @@
         <div class="md:col-span-5 flex flex-col gap-3 text-center md:text-left items-center md:items-start">
           <a href="#home" class="flex items-center gap-3 group">
             <div class="logo-avatar-wrap">
-              <img src="assets/images/pro.jpg" alt="Omar Tegany" class="w-10 h-10 rounded-full object-cover border border-cyan-400/40" onerror="this.src='assets/images/icon1.png'" />
+              <img src="assets/images/pro.png" alt="Omar Tegany" width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover border border-cyan-400/40" onerror="this.src='assets/images/icon1.png'" />
             </div>
             <div>
               <p class="font-display font-extrabold text-xl tracking-wider">

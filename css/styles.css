@@ -99,25 +99,30 @@ body {
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
   transform: translateZ(0);
-  will-change: transform;
-  contain: layout style;
-  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  contain: content;
+  transition: border-color 0.3s ease, 
+              box-shadow 0.3s ease, 
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (max-width: 768px) {
   .glass-card {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    background: rgba(8, 14, 28, 0.88);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 14, 28, 0.94);
   }
+}
+
+/* Rendering Performance Acceleration: Contain off-screen sections */
+#projects, #skills, #interactive-arena, #contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 .glass-card::before {
@@ -373,11 +378,11 @@ body {
 }
 
 #site-nav.scrolled nav {
-  background: rgba(3, 5, 10, 0.88);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 242, 254, 0.2);
-  border-color: rgba(0, 242, 254, 0.35);
+  background: rgba(3, 5, 10, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 242, 254, 0.15);
+  border-color: rgba(0, 242, 254, 0.3);
 }
 
 /* ==================== CSS ==================== */
@@ -1045,9 +1050,9 @@ body {
 
 /* ==================== CYBER IDE CODE MATRIX ==================== */
 .matrix-code-window {
-  background: rgba(4, 7, 16, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(4, 7, 16, 0.96);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .matrix-code-body {
@@ -1137,8 +1142,9 @@ body {
 
 /* 3. Project Quick-View Modal */
 #project-modal {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(3, 5, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .project-modal-panel {
@@ -1242,8 +1248,9 @@ body {
 
 /* Secret Shrine Admin Modal */
 #shrine-modal {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(3, 5, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .shrine-panel {
