@@ -301,16 +301,24 @@
           <div class="relative">
            
 
-             <div class="ki-aura-container rounded-2xl overflow-hidden relative">
-<img 
-  src="assets/images/icon.png" 
-  alt="Omar Tegany — Ultra Instinct Avatar" 
-  class="w-full max-w-[350px] aspect-square object-cover rounded-2xl shadow-xl border border-sky-400/20 hover:scale-105 transition-transform duration-300"
-  width="350" 
-  height="350" 
-  loading="lazy"
-  onerror="this.onerror=null; this.src='assets/images/icon1.png';" 
-/>                <div class="absolute inset-0 bg-gradient-to-t from-[#03050a] via-transparent to-transparent"></div>
+            <!-- rotating halo rings (100% GPU Hardware Accelerated) -->
+            <div class="halo-ring halo-ring-1 -inset-6" aria-hidden="true"></div>
+            <div class="halo-ring halo-ring-2 -inset-12" aria-hidden="true"></div>
+            <div class="halo-ring halo-ring-3 -inset-2" aria-hidden="true"></div>
+
+            <div class="profile-card glass-card rounded-3xl p-5">
+              <div class="ki-aura-container rounded-2xl overflow-hidden relative">
+                <img 
+                  src="assets/images/icon.png" 
+                  alt="Omar Tegany — Ultra Instinct Avatar" 
+                  class="w-full max-w-[350px] aspect-square object-cover rounded-2xl shadow-xl border border-sky-400/20 hover:scale-105 transition-transform duration-300"
+                  width="350" 
+                  height="350" 
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.onerror=null; this.src='assets/images/icon1.png';" 
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#03050a] via-transparent to-transparent"></div>
 
                 <!-- Power Level Indicator -->
                 <div class="absolute bottom-3 left-3 bg-obsidian/80 backdrop-blur-md border border-cyan-400/40 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider text-cyan-300 flex items-center gap-1.5 shadow-lg">
