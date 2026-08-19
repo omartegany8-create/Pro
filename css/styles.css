@@ -84,11 +84,11 @@ body {
 }
 
 #cursor-ring.hovering {
-  width: 58px;
-  height: 58px;
-  border-color: #ffffff;
-  background: rgba(0, 242, 254, 0.15);
-  box-shadow: 0 0 30px rgba(0, 242, 254, 0.6), inset 0 0 16px rgba(255, 255, 255, 0.3);
+  width: 44px;
+  height: 44px;
+  border-color: rgba(0, 242, 254, 0.85);
+  background: rgba(0, 242, 254, 0.08);
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.25);
 }
 
 @media (pointer: coarse) {
@@ -125,28 +125,8 @@ body {
   contain-intrinsic-size: 1px 650px;
 }
 
-.glass-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(0, 242, 254, 0.12),
-    transparent 40%
-  );
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
-
-.glass-card:hover::before {
-  opacity: 1;
-}
-
 .glass-card:hover {
   border-color: var(--glass-border-hover);
-  box-shadow: 0 18px 50px -6px rgba(0, 242, 254, 0.35), 0 0 25px rgba(129, 140, 248, 0.25);
 }
 
 /* ---------- Ultra Instinct Glows & Aura Pulses ---------- */
@@ -385,73 +365,36 @@ body {
   border-color: rgba(0, 242, 254, 0.3);
 }
 
-/* ==================== CSS ==================== */
+/* ==================== CLEAN SLEEK LOGO ==================== */
 .nav-logo-container {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-/* الحاوية الأساسية (تم تكبير الحجم لـ 52px) */
 .logo-avatar-wrap {
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
 }
 
-/* 1. هالة النيون العضوية الخلفية */
-.logo-avatar-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  background: conic-gradient(
-    from 0deg, 
-    #f8fafc, 
-    #6366f1,
-    #cbd5e1, 
-    #818cf8, 
-    #e2e8f0
-  );
-  filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.8));
-  animation: logoBlobMorph 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
-  z-index: 1;
-}
-
-/* 2. الهالة الثانوية المتقطعة */
-.logo-avatar-wrap::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border: 1.5px dashed rgba(129, 140, 248, 0.65);
-  filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.5));
-  animation: logoBlobMorph 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite reverse;
-  z-index: 0;
-}
-
-/* 3. الصورة نفسها (شكل عضوي متغير الانحناءات والحجم من كل اتجاه) */
 .logo-avatar-wrap img {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
   background: #03050a;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  /* أنيميشن حركة التشكيل العضوي والانسيابية للصورة */
-  animation: imgOrganicMorph 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
-  transition: border-color 0.3s ease, filter 0.3s ease;
+  border: 1.5px solid rgba(0, 242, 254, 0.4);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-/* تأثير الماوس */
 .logo-avatar-wrap:hover img {
-  border-color: #00f1fe81;
-  filter: brightness(1.1);
-}
-
-.logo-avatar-wrap:hover::before {
-  filter: drop-shadow(0 0 16px rgba(0, 242, 254, 1));
+  border-color: var(--cyan-bright);
+  transform: scale(1.05);
 }
 
 /* --- KEYFRAMES --- */
@@ -613,10 +556,9 @@ body {
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 45px rgba(0, 242, 254, 0.85), 0 8px 25px -6px rgba(0, 0, 0, 0.7);
-  background: linear-gradient(135deg, #ffffff, var(--cyan-bright));
+  background: #ffffff;
   color: #03050a;
+  border-color: #ffffff;
 }
 
 .btn-ghost {
@@ -627,8 +569,7 @@ body {
   color: #e2e8f0;
   font-weight: 700;
   font-size: 0.9rem;
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -637,11 +578,9 @@ body {
 }
 
 .btn-ghost:hover {
-  background: rgba(0, 242, 254, 0.15);
+  background: rgba(0, 242, 254, 0.12);
   border-color: var(--cyan-bright);
   color: #fff;
-  box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
-  transform: translateY(-2px);
 }
 
 .social-chip {
@@ -658,11 +597,11 @@ body {
 }
 
 .social-chip:hover {
-  background: rgba(0, 242, 254, 0.2);
+  background: rgba(0, 242, 254, 0.15);
   border-color: var(--cyan-bright);
   color: #fff;
-  box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
-  transform: translateY(-4px) scale(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
 }
 
 .pulse-dot {
@@ -829,15 +768,11 @@ body {
 
 
 .profile-card {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-  transform-style: preserve-3d;
-  transform: translateZ(0);
-  will-change: transform;
+  transition: border-color 0.25s ease;
 }
 
 .profile-card:hover {
-  transform: translateY(-8px) rotateY(-5deg) rotateX(5deg);
-  box-shadow: 0 25px 70px -10px rgba(0, 242, 254, 0.4);
+  border-color: rgba(0, 242, 254, 0.45);
 }
 
 .ki-aura-container {
@@ -919,55 +854,50 @@ body {
   box-shadow: 0 0 10px rgba(0, 242, 254, 0.7);
 }
 
-/* Premium Skill Cards & Animated Glowing Icons */
+/* Premium Skill Cards & Clean Static Icons */
 .skill-card {
   position: relative;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .skill-icon-3d {
-  width: 58px;
-  height: 58px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(129, 140, 248, 0.12));
-  border: 1.5px solid rgba(0, 242, 254, 0.4);
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
   display: grid;
   place-items: center;
   color: var(--cyan-bright);
-  font-size: 1.6rem;
-  box-shadow: 0 0 25px rgba(0, 242, 254, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.1);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 1.4rem;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .skill-card:hover .skill-icon-3d {
-  transform: scale(1.15) rotate(6deg);
-  background: linear-gradient(135deg, var(--cyan-bright), var(--ki-purple));
-  color: #03050a;
-  box-shadow: 0 0 35px rgba(0, 242, 254, 0.7);
-  border-color: #fff;
+  border-color: var(--cyan-bright);
+  background: rgba(0, 242, 254, 0.16);
+  color: #fff;
 }
 
 .skill-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.4rem 0.85rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.82rem;
-  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--silver-dim);
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .skill-tag:hover {
   border-color: var(--cyan-bright);
   color: #fff;
-  background: rgba(0, 242, 254, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 0 14px rgba(0, 242, 254, 0.3);
+  background: rgba(0, 242, 254, 0.12);
 }
 
 /* Filter Buttons */
@@ -1000,11 +930,12 @@ body {
 .project-card {
   overflow: hidden;
   position: relative;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
+  border-color: rgba(0, 242, 254, 0.45);
 }
 
 .project-media {
@@ -1014,12 +945,11 @@ body {
 }
 
 .project-media img {
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  transition: transform 0.4s ease, filter 0.3s ease;
 }
 
 .project-card:hover .project-media img {
-  transform: scale(1.08);
-  filter: brightness(1.1);
+  transform: scale(1.03);
 }
 
 .project-tag {
@@ -1048,70 +978,115 @@ body {
   overflow: hidden;
 }
 
-/* ==================== CYBER IDE CODE MATRIX ==================== */
+/* ==================== CYBER IDE STUDIO (TOKYO NIGHT CYBER PALETTE) ==================== */
 .matrix-code-window {
-  background: rgba(4, 7, 16, 0.96);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: #03060f;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.matrix-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-size: 0.76rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.matrix-tab:hover {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.matrix-tab.active {
+  color: #00f2fe;
+  background: #03060f;
+  border-color: rgba(0, 242, 254, 0.25);
+  border-bottom: 1px solid #03060f;
+  margin-bottom: -1px;
+  box-shadow: 0 -2px 10px rgba(0, 242, 254, 0.12);
 }
 
 .matrix-code-body {
-  height: 310px;
+  height: 320px;
   overflow-y: auto;
-  padding: 1.1rem 1.25rem;
-  font-family: 'Space Grotesk', monospace;
-  font-size: 0.82rem;
-  line-height: 1.7;
-  color: #e2e8f0;
-  background: #03060d;
+  padding: 1.25rem 1.4rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+  background: #03060f;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 242, 254, 0.3) #03060f;
 }
 
 .code-line {
   display: flex;
   align-items: baseline;
-  gap: 1.1rem;
+  gap: 1.25rem;
   white-space: pre-wrap;
   word-break: break-all;
   transition: background 0.15s ease;
+  padding: 0.05rem 0.25rem;
+  border-radius: 4px;
 }
 
 .code-line:hover {
-  background: rgba(0, 242, 254, 0.06);
+  background: rgba(0, 242, 254, 0.05);
 }
 
 .code-line-num {
   user-select: none;
-  color: #475569;
-  font-size: 0.75rem;
-  min-width: 1.4rem;
+  color: #334155;
+  font-size: 0.76rem;
+  min-width: 1.6rem;
   text-align: right;
+  font-weight: 500;
 }
 
 .code-line-content {
   flex: 1;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
-.code-keyword { color: #38bdf8; font-weight: 700; text-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
-.code-type { color: #c084fc; font-weight: 600; text-shadow: 0 0 10px rgba(192, 132, 252, 0.35); }
-.code-fn { color: #34d399; font-weight: 600; text-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
-.code-str { color: #fcd34d; }
-.code-num { color: #f472b6; }
-.code-comment { color: #64748b; font-style: italic; }
+/* Tokyo Night Cyber Syntax Highlighting Tokens */
+.code-keyword { color: #f472b6; font-weight: 600; }        /* Pink Keyword (import, export, class, const, return) */
+.code-storage { color: #c084fc; font-weight: 600; }        /* Purple (public, private, readonly) */
+.code-type    { color: #38bdf8; font-weight: 600; }        /* Cyan Types (Vector3D, ComputeBuffer) */
+.code-fn      { color: #60a5fa; font-weight: 600; }        /* Electric Blue Functions (computeReflexVector) */
+.code-str     { color: #4ade80; }                          /* Mint Green Strings */
+.code-num     { color: #fb923c; }                          /* Warm Orange Numbers */
+.code-comment { color: #64748b; font-style: italic; }      /* Muted Slate Comments */
+.code-param   { color: #fde047; }                          /* Gold Parameters */
 
 .code-cursor {
   display: inline-block;
-  width: 7px;
-  height: 14px;
+  width: 8px;
+  height: 15px;
   background: #00f2fe;
-  margin-left: 2px;
+  margin-left: 3px;
   vertical-align: middle;
+  border-radius: 2px;
   animation: codeCursorPulse 0.9s infinite;
-  box-shadow: 0 0 8px #00f2fe;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
 }
 
 @keyframes codeCursorPulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  50%      { opacity: 0; }
 }
 
 /* ==================== HOLOGRAPHIC ENERGY METRICS ==================== */
@@ -1217,33 +1192,31 @@ body {
 
 /* Contact Cards */
 .contact-card {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease;
   display: block;
 }
 
 .contact-card:hover {
-  transform: translateY(-8px);
   border-color: var(--cyan-bright);
-  box-shadow: 0 16px 45px -8px rgba(0, 242, 254, 0.4);
 }
 
 .contact-icon {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
-  background: rgba(0, 242, 254, 0.12);
-  border: 1.5px solid rgba(0, 242, 254, 0.35);
+  border-radius: 14px;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
   display: grid;
   place-items: center;
   color: var(--cyan-bright);
   font-size: 1.4rem;
-  transition: transform 0.3s ease, background 0.3s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .contact-card:hover .contact-icon {
-  transform: scale(1.15) rotate(-6deg);
-  background: linear-gradient(135deg, var(--cyan-bright), var(--ki-purple));
-  color: #03050a;
+  background: rgba(0, 242, 254, 0.2);
+  color: #fff;
+  border-color: var(--cyan-bright);
 }
 
 /* Secret Shrine Admin Modal */

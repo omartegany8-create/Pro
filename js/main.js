@@ -237,7 +237,7 @@
     }
     renderRing();
 
-    const hoverables = "a, button, input, textarea, .glass-card, .skill-tag, .social-chip, .project-media";
+    const hoverables = "a, button, input, textarea, .social-chip, .filter-btn";
     document.addEventListener("mouseover", (e) => {
       if (e.target.closest(hoverables)) {
         ring.classList.add("hovering");
@@ -423,34 +423,10 @@
   }
 
   /* ------------------------------------------------------------------
-     7. DYNAMIC MOUSE SPOTLIGHT ON CARDS (RAF Throttled)
+     7. DYNAMIC MOUSE SPOTLIGHT (Disabled for clean high performance)
   ------------------------------------------------------------------ */
   function initSpotlight() {
-    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!hasFinePointer) return;
-
-    let ticking = false;
-    let lastEvent = null;
-
-    document.addEventListener("mousemove", (e) => {
-      lastEvent = e;
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (lastEvent) {
-            const card = lastEvent.target.closest(".glass-card");
-            if (card) {
-              const rect = card.getBoundingClientRect();
-              const x = lastEvent.clientX - rect.left;
-              const y = lastEvent.clientY - rect.top;
-              card.style.setProperty("--mouse-x", `${x}px`);
-              card.style.setProperty("--mouse-y", `${y}px`);
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
+    // Disabled to prevent unwanted hover lighting animations
   }
 
   /* ------------------------------------------------------------------
@@ -633,34 +609,10 @@ function initTyping() {
   }
 
   /* ------------------------------------------------------------------
-     11. 3D CARD PARALLAX TILT (Fine Pointer only & RAF Throttled)
+     11. 3D CARD PARALLAX TILT (Disabled for calm, stable card view)
   ------------------------------------------------------------------ */
   function initCardTilt() {
-    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!hasFinePointer) return;
-
-    const card = $(".profile-card");
-    if (!card) return;
-
-    let ticking = false;
-    card.addEventListener("mousemove", (e) => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          const rotX = -(y / (rect.height / 2)) * 12;
-          const rotY = (x / (rect.width / 2)) * 12;
-          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
-    });
+    // Disabled for rock-solid stability without tilt jumps
   }
 
   /* ------------------------------------------------------------------
@@ -966,12 +918,15 @@ export async function POST(req: NextRequest) {
 
   function initCodeMatrix() {
     const body = $("#matrix-code-body");
-    const fileLabel = $("#matrix-file-name");
-    const langLabel = $("#matrix-lang-tag");
-    if (!body || !fileLabel) return;
+    const breadcrumb = $("#matrix-breadcrumb");
+    const langStatus = $("#matrix-lang-status");
+    const tabs = $$(".matrix-tab");
+    const copyBtn = $("#matrix-copy-btn");
+    if (!body) return;
 
     let snippetIdx = 0;
     let charIdx = 0;
+    let timerId = null;
 
     function formatCode(raw) {
       const lines = raw.split("\n");
@@ -981,9 +936,10 @@ export async function POST(req: NextRequest) {
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/\b(import|export|class|public|private|readonly|const|let|var|return|function|void|using|struct|async|await|new|from)\b/g, '<span class="code-keyword">$1</span>')
-          .replace(/\b(Vector3D|KiParticleField|AutonomousDodgeSystem|UltraKiRenderer|ComputeBuffer|MonoBehaviour|NextRequest|NextResponse|KiParticle|float3|float4|string|number|boolean)\b/g, '<span class="code-type">$1</span>')
-          .replace(/\b(computeReflexVector|awakenMasteredUI|FixedUpdate|Dispatch|POST|json|SetBuffer|create|toISOString|log|atan2|cos|sin|now)\b/g, '<span class="code-fn">$1</span>')
+          .replace(/\b(import|export|class|const|let|var|return|function|void|using|struct|async|await|new|from)\b/g, '<span class="code-keyword">$1</span>')
+          .replace(/\b(public|private|readonly|protected|static|override)\b/g, '<span class="code-storage">$1</span>')
+          .replace(/\b(Vector3D|KiParticleField|AutonomousDodgeSystem|UltraKiRenderer|ComputeBuffer|MonoBehaviour|NextRequest|NextResponse|KiParticle|float3|float4|string|number|boolean|Date)\b/g, '<span class="code-type">$1</span>')
+          .replace(/\b(computeReflexVector|awakenMasteredUI|FixedUpdate|Dispatch|POST|json|SetBuffer|create|toISOString|log|atan2|cos|sin|now|Math|console|performance)\b/g, '<span class="code-fn">$1</span>')
           .replace(/(".*?"|'.*?'|`.*?`)/g, '<span class="code-str">$1</span>')
           .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="code-num">$1</span>')
           .replace(/(\/\/.*)/g, '<span class="code-comment">$1</span>');
@@ -992,23 +948,57 @@ export async function POST(req: NextRequest) {
       }).join("");
     }
 
+    function updateActiveUI(idx) {
+      tabs.forEach((tab, tIdx) => {
+        tab.classList.toggle("active", tIdx === idx);
+      });
+      const current = CODE_SNIPPETS[idx];
+      if (breadcrumb) breadcrumb.textContent = current.file;
+      if (langStatus) langStatus.textContent = `${current.lang} Engine`;
+    }
+
     function typeCode() {
+      if (timerId) clearTimeout(timerId);
       const current = CODE_SNIPPETS[snippetIdx % CODE_SNIPPETS.length];
-      fileLabel.textContent = current.file;
-      if (langLabel) langLabel.textContent = current.lang;
+      updateActiveUI(snippetIdx % CODE_SNIPPETS.length);
 
       if (charIdx < current.code.length) {
         charIdx += 4;
         body.innerHTML = formatCode(current.code.slice(0, charIdx)) + `<span class="code-cursor"></span>`;
         body.scrollTop = body.scrollHeight;
-        setTimeout(typeCode, 22);
+        timerId = setTimeout(typeCode, 20);
       } else {
-        setTimeout(() => {
+        body.innerHTML = formatCode(current.code);
+        timerId = setTimeout(() => {
           charIdx = 0;
-          snippetIdx++;
+          snippetIdx = (snippetIdx + 1) % CODE_SNIPPETS.length;
           typeCode();
-        }, 3600);
+        }, 4000);
       }
+    }
+
+    // Interactive Tab Click
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetIdx = parseInt(tab.getAttribute("data-index"), 10);
+        if (!isNaN(targetIdx)) {
+          snippetIdx = targetIdx;
+          charIdx = 0;
+          typeCode();
+        }
+      });
+    });
+
+    // Copy Code Button
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const current = CODE_SNIPPETS[snippetIdx % CODE_SNIPPETS.length];
+        if (navigator.clipboard && current) {
+          navigator.clipboard.writeText(current.code).then(() => {
+            toast("📋 Code copied to clipboard!");
+          }).catch(() => {});
+        }
+      });
     }
 
     typeCode();
