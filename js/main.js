@@ -75,8 +75,8 @@
       title: "Riftbound: Ultra Odyssey",
       tags: ["Unity 3D", "C#", "Shader Graph"],
       desc: "A fast-paced 2D action platformer with fluid ki-dash mechanics, dynamic camera shake, and pixel-perfect boss encounters.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
+      live: "https://github.com/",
+      code: "https://github.com/",
     },
     {
       id: "celestial-nexus",
@@ -85,8 +85,8 @@
       title: "Celestial Nexus CMS",
       tags: ["Next.js", "React", "Tailwind CSS"],
       desc: "A hyper-fast content management platform with real-time markdown editing, dynamic glassmorphism UI, and instantaneous sync.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
+      live: "https://github.com",
+      code: "https://github.com",
     },
     {
       id: "shadow-saiyan",
@@ -95,8 +95,8 @@
       title: "Shadow of Saiyan",
       tags: ["Godot", "GDScript", "Action RPG"],
       desc: "Combat-heavy roguelike featuring autonomous dodge mechanisms inspired by Autonomous Ultra Instinct mechanics.",
-      live: "https://github.com/omartegany8-create",
-      code: "https://github.com/omartegany8-create",
+      live: "https://github.com/",
+      code: "https://github.com/",
     },
   ];
 
